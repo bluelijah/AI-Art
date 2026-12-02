@@ -3,7 +3,9 @@
 Usage:
     uv run python scripts/build_gallery.py
 
-Writes gallery/NN_<name>.png and gallery/README.md. Run it again whenever the
+Writes gallery/NN_<name>.png, gallery/README.md and gallery/gallery.pdf (the
+same document with the images in place, printed by headless Chrome; skipped
+with a note if Chrome is not installed). Run it again whenever the
 art changes: numbering follows the CATALOG order below, images that do not
 exist yet are skipped, and stale numbered images are removed first.
 
@@ -14,6 +16,7 @@ description to SERIES). Nothing else needs changing.
 import json
 import shutil
 import subprocess
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -213,7 +216,8 @@ def speech_facts(sid: str, metrics: pd.DataFrame) -> str:
         return who
     r = row.iloc[0]
     return (f"{who}. {r.minutes_speaking:.1f} min of speech, {int(r.sentences)} sentences, "
-            f"{r.words_per_minute:.0f} words/min, {int(r.applause_events)} bursts of applause, "
+            f"{r.words_per_minute:.0f} words/min, {int(r.applause_events)} "
+            f"burst{'s' if int(r.applause_events) != 1 else ''} of applause, "
             f"most common emotion (AI): {str(r.top_emotion).lower()}.")
 
 
@@ -261,6 +265,56 @@ def main() -> None:
             L.append("")
     (GALLERY / "README.md").write_text("\n".join(L) + "\n")
     print(f"gallery: {len(items)} images + README.md in {GALLERY.relative_to(ROOT)}/")
+    write_pdf("\n".join(L), items)
+
+
+CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+PDF_CSS = """
+@page { size: A4; margin: 16mm 15mm; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #1d1a20; font-size: 10pt; line-height: 1.4; }
+h1 { font-size: 22pt; font-weight: normal; margin: 0 0 6pt; }
+h2 { font-size: 14pt; font-weight: normal; border-bottom: 0.5pt solid #bbb; padding-bottom: 3pt; margin-top: 18pt; }
+h3 { font-size: 12pt; margin: 0 0 6pt; break-after: avoid; }
+h2 + h3 { margin-top: 10pt; }
+ol, ul { padding-left: 16pt; }
+li { margin: 2pt 0; }
+img { display: block; max-width: 100%; max-height: 118mm; margin: 4pt auto 8pt; object-fit: contain; }
+code { font-family: Menlo, monospace; font-size: 8.5pt; }
+a { color: inherit; text-decoration: none; }
+.entry { break-before: page; }
+.section { break-before: page; }
+.section + h3.entry { break-before: auto; }
+"""
+
+
+def write_pdf(md_text: str, items: list[dict], max_px: int = 1800) -> None:
+    """The running document as a PDF, images in place (downscaled JPEGs keep it a sensible size)."""
+    import markdown
+    from PIL import Image
+
+    if not CHROME.exists():
+        print("no PDF: Google Chrome not found at", CHROME)
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for it in items:
+            im = Image.open(GALLERY / it["file"]).convert("RGB")
+            im.thumbnail((max_px, max_px))
+            im.save(tmp / it["file"].replace(".png", ".jpg"), quality=85)
+        md = md_text.replace(".png)", ".jpg)").replace("<id>", "&lt;id&gt;")  # keep <id> as text, not a tag
+        body = markdown.markdown(md, extensions=["extra"])
+        # each image entry starts on its own page; a section heading starts a page together with its first entry
+        body = body.replace("<h3>", '<h3 class="entry">')
+        for heading, _ in SECTIONS:
+            body = body.replace(f"<h2>{heading}</h2>", f'<h2 class="section">{heading}</h2>')
+        html = (f"<!doctype html><html><head><meta charset='utf-8'><title>Gallery</title>"
+                f"<style>{PDF_CSS}</style></head><body>{body}</body></html>")
+        page = tmp / "gallery.html"
+        page.write_text(html)
+        out = GALLERY / "gallery.pdf"
+        subprocess.run([str(CHROME), "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--print-to-pdf={out}", page.as_uri()], check=True, capture_output=True, timeout=180)
+    print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":

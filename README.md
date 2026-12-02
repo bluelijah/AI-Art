@@ -56,7 +56,8 @@ uv run python scripts/build_gallery.py                                 # gallery
 
 **Gallery:** [`gallery/README.md`](gallery/README.md) lists every image as "Image NN", with what it
 shows, the data it is drawn from, and how it is made (including which AI models). The images sit in
-the same folder under the same numbers. Rerun `build_gallery.py` after the art changes.
+the same folder under the same numbers, and [`gallery/gallery.pdf`](gallery/gallery.pdf) is the same
+document as a PDF with each image on its own page. Rerun `build_gallery.py` after the art changes.
 
 Or step by step:
 

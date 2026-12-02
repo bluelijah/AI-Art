@@ -1,6 +1,6 @@
 # Gallery: Hidden Structures in Speech
 
-Running document, regenerated 2026-11-26 from commit `56109be` by `scripts/build_gallery.py`. Every image in this folder is listed below under the same number and file name. Speeches: Greta Thunberg (UN Climate Action Summit 2019; COP24 2018), Malala Yousafzai (UN Youth Assembly 2013), Martin Luther King Jr. (I Have a Dream 1963, edited excerpt).
+Running document, regenerated 2026-12-02 from commit `4240cac` by `scripts/build_gallery.py`. Every image in this folder is listed below under the same number and file name. Speeches: Greta Thunberg (UN Climate Action Summit 2019; COP24 2018), Malala Yousafzai (UN Youth Assembly 2013), Martin Luther King Jr. (I Have a Dream 1963, edited excerpt).
 
 ## Models and methods used
 
@@ -96,7 +96,7 @@ All images are drawn by Python code (matplotlib) directly from the data; no imag
 ![The Hidden Wiring of Speech: Greta Thunberg, Address to the COP24 plenary (2018)](04_wiring_thunberg_2018_cop24.png)
 
 - **File:** `gallery/04_wiring_thunberg_2018_cop24.png` (from `output/thunberg_2018_cop24/art/wiring.png`)
-- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 bursts of applause, most common emotion (AI): anger.
+- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 burst of applause, most common emotion (AI): anger.
 - **What it shows:** One speech as a spiral from the center outward. Each stroke is one breath group, its curve the melodic gesture of that breath (a rise, an arch, a fall) and its width the loudness. Pauses are gaps. Color is the emotion the AI hears. Threads through the interior join sentences the AI finds echoing each other in meaning, far apart in time. Gold arcs are applause.
 - **Data:** breath_groups.csv, frames.csv, sentences.csv (emotion), reaction_events.csv (applause), echo_edges.csv (within-speech echoes)
 - **How it's made:** src/speechart/art/wiring.py (matplotlib); echoes from sentence embeddings, gestures from a cubic fit to each breath's pitch.
@@ -140,7 +140,7 @@ All images are drawn by Python code (matplotlib) directly from the data; no imag
 ![Speech Body: Greta Thunberg, Address to the COP24 plenary (2018)](08_speech_body_thunberg_2018_cop24.png)
 
 - **File:** `gallery/08_speech_body_thunberg_2018_cop24.png` (from `output/thunberg_2018_cop24/art/speech_body.png`)
-- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 bursts of applause, most common emotion (AI): anger.
+- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 burst of applause, most common emotion (AI): anger.
 - **What it shows:** One speech as a solid of stacked discs, read left to right: disc size is loudness, the spine bends with the melody of each breath, pauses pinch the body, color is the emotion the AI hears, and the gold body behind is the room applauding.
 - **Data:** frames.csv, breath_groups.csv, sentences.csv, reaction_scores.csv
 - **How it's made:** src/speechart/art/bodies.py.
@@ -187,7 +187,7 @@ All images are drawn by Python code (matplotlib) directly from the data; no imag
 ![Applause Landscape: Greta Thunberg, Address to the COP24 plenary (2018)](12_landscape_thunberg_2018_cop24.png)
 
 - **File:** `gallery/12_landscape_thunberg_2018_cop24.png` (from `output/thunberg_2018_cop24/art/applause_landscape.png`)
-- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 bursts of applause, most common emotion (AI): anger.
+- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 burst of applause, most common emotion (AI): anger.
 - **What it shows:** The speech as a mountain panorama read left to right. Gold peaks rise exactly where the audience responded; a paler far range follows loudness; ridge color is the emotion the AI hears; water at the base marks pauses.
 - **Data:** timeline_100ms.csv (loudness, pauses, applause probability), words_timeline.csv (emotion)
 - **How it's made:** src/speechart/art/landscape.py; also writes a 16-bit depth map for depth-conditioned AI painting.
@@ -231,7 +231,7 @@ All images are drawn by Python code (matplotlib) directly from the data; no imag
 ![Ripples: Greta Thunberg, Address to the COP24 plenary (2018)](16_ripples_thunberg_2018_cop24.png)
 
 - **File:** `gallery/16_ripples_thunberg_2018_cop24.png` (from `output/thunberg_2018_cop24/art/ripples.png`)
-- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 bursts of applause, most common emotion (AI): anger.
+- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 burst of applause, most common emotion (AI): anger.
 - **What it shows:** The speech at the center as a ring, read clockwise; rings spreading outward are the days after it, bright with attention to the speaker on Wikipedia; gold rays are news articles quoting the speech's key phrase, drawn at the angles where it was spoken so each echo traces back to its moment.
 - **Data:** frames.csv, reaction_events.csv, aftermath_wikipedia.csv (Wikimedia pageviews), aftermath_gdelt.csv (GDELT news counts)
 - **How it's made:** src/speechart/art/ripples.py. Aftermath data exists only from 2015 on, so only the Thunberg speeches have this piece.
@@ -253,7 +253,7 @@ All images are drawn by Python code (matplotlib) directly from the data; no imag
 ![Breath Scroll: Greta Thunberg, Address to the COP24 plenary (2018)](18_breath_scroll_thunberg_2018_cop24.png)
 
 - **File:** `gallery/18_breath_scroll_thunberg_2018_cop24.png` (from `output/thunberg_2018_cop24/art/breath_scroll_preview.png`)
-- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 bursts of applause, most common emotion (AI): anger.
+- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 burst of applause, most common emotion (AI): anger.
 - **What it shows:** The speech as an ink scroll, cut into rows. Each word is a brush stroke whose weight follows loudness and whose height follows pitch; pauses are blank paper; gold leaf marks applause; red seals mark the sentences the AI predicted would draw applause.
 - **Data:** frames.csv, words_timeline.csv, reaction_events.csv, sentences.csv (applause prediction)
 - **How it's made:** src/speechart/art/breath_scroll.py.
@@ -297,7 +297,7 @@ All images are drawn by Python code (matplotlib) directly from the data; no imag
 ![Speech Fingerprint: Greta Thunberg, Address to the COP24 plenary (2018)](22_fingerprint_thunberg_2018_cop24.png)
 
 - **File:** `gallery/22_fingerprint_thunberg_2018_cop24.png` (from `output/thunberg_2018_cop24/art/speech_fingerprint.png`)
-- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 bursts of applause, most common emotion (AI): anger.
+- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 burst of applause, most common emotion (AI): anger.
 - **What it shows:** A self-similarity matrix: time runs along both axes and a cell is bright when two moments resemble each other. Upper half: what is said (meaning); lower half: how it is said (loudness, pitch, silence). Repetition shows as threads, sections as blocks; gold on the diagonal is applause.
 - **Data:** timeline_100ms.csv, words_timeline.csv
 - **How it's made:** src/speechart/art/fingerprint.py.
@@ -344,7 +344,7 @@ All images are drawn by Python code (matplotlib) directly from the data; no imag
 ![The Hidden Wiring of Speech, annotated: Greta Thunberg, Address to the COP24 plenary (2018)](26_wiring_annotated_thunberg_2018_cop24.png)
 
 - **File:** `gallery/26_wiring_annotated_thunberg_2018_cop24.png` (from `output/thunberg_2018_cop24/art/wiring_annotated.png`)
-- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 bursts of applause, most common emotion (AI): anger.
+- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 burst of applause, most common emotion (AI): anger.
 - **What it shows:** The same portrait with the speech's sections marked and labeled by the words that open them, plus a legend. The sections were found by a novelty detector that only sees changes in meaning and delivery, yet they fall on the speech's real rhetorical turns.
 - **Data:** as the portrait, plus output/<id>/structure/sections.csv
 - **How it's made:** src/speechart/art/wiring.py with annotated=True.
@@ -388,7 +388,7 @@ All images are drawn by Python code (matplotlib) directly from the data; no imag
 ![Phrase repetitions: Greta Thunberg, Address to the COP24 plenary (2018)](30_phrase_repetitions_thunberg_2018_cop24.png)
 
 - **File:** `gallery/30_phrase_repetitions_thunberg_2018_cop24.png` (from `output/thunberg_2018_cop24/art/phrase_repetitions.png`)
-- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 bursts of applause, most common emotion (AI): anger.
+- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 burst of applause, most common emotion (AI): anger.
 - **What it shows:** Every repetition of the speech's tracked phrase, overlaid and aligned on its first word: loudness, pitch and applause probability, so the deliveries can be compared like for like.
 - **Data:** frames.csv, words_timeline.csv, reaction_scores.csv, reaction_events.csv
 - **How it's made:** src/speechart/art/charts.py (analysis chart).
@@ -432,7 +432,7 @@ All images are drawn by Python code (matplotlib) directly from the data; no imag
 ![Anatomy of applause: Greta Thunberg, Address to the COP24 plenary (2018)](34_anatomy_of_applause_thunberg_2018_cop24.png)
 
 - **File:** `gallery/34_anatomy_of_applause_thunberg_2018_cop24.png` (from `output/thunberg_2018_cop24/art/anatomy_of_applause.png`)
-- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 bursts of applause, most common emotion (AI): anger.
+- **Speech:** Greta Thunberg, Address to the COP24 plenary, COP24, Katowice, Poland, 2018-12-12. 3.4 min of speech, 34 sentences, 126 words/min, 1 burst of applause, most common emotion (AI): anger.
 - **What it shows:** Every sentence ending aligned on its last word, split by whether applause followed: loudness and pitch in the seconds before and after, single sentences thin, averages thick.
 - **Data:** frames.csv, words_timeline.csv (output/<id>/runup_curves.csv holds the same curves)
 - **How it's made:** src/speechart/art/charts.py (analysis chart).
